@@ -1,12 +1,12 @@
 <script lang="ts">
   import '@google-pay/button-element';
 
-  let amount = '100.00';
-  let existingPaymentMethodRequired = false;
-  let buttonColor = 'default';
-  let buttonType = 'buy';
-  let buttonRadius = '4';
-  let buttonBorderType = 'default_border';
+  let amount = $state('100.00');
+  let existingPaymentMethodRequired = $state(false);
+  let buttonColor = $state('default');
+  let buttonType = $state('buy');
+  let buttonRadius = $state('4');
+  let buttonBorderType = $state('default_border');
 
   function buildPaymentRequest(): google.payments.api.PaymentDataRequest {
     return {
@@ -42,7 +42,7 @@
     };
   }
 
-  let paymentRequests: { [key: string]: google.payments.api.PaymentDataRequest };
+  let paymentRequests = $state<{ [key: string]: google.payments.api.PaymentDataRequest }>({});
 
   function updatePaymentRequests() {
     paymentRequests = {
@@ -222,7 +222,7 @@
   <div class="params">
     <label>
       <span>Default amount:</span>
-      <input type="text" bind:value={amount} on:change={handleAmountChange} />
+      <input type="text" bind:value={amount} onchange={handleAmountChange} />
     </label>
     <label>
       <span>Payment method required:</span>
@@ -277,8 +277,9 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.basic}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -292,8 +293,9 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.mastercard}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -307,8 +309,9 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.visa}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -322,9 +325,10 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.authorize}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError}
-          onPaymentAuthorized={onPaymentDataAuthorized} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+          paymentAuthorizedCallback={onPaymentDataAuthorized}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -338,9 +342,10 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.cryptogram}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError}
-          onPaymentAuthorized={onPaymentDataAuthorized} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+          paymentAuthorizedCallback={onPaymentDataAuthorized}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -354,10 +359,11 @@
           button-border-type={buttonBorderType}
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.shipping}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError}
-          on:readytopaychange={onReadyToPayChange}
-          onPaymentAuthorized={onPaymentDataAuthorized} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+          onreadytopaychange={onReadyToPayChange}
+          paymentAuthorizedCallback={onPaymentDataAuthorized}
+        ></google-pay-button>
       </div>
     </div>
     <div class="example">
@@ -372,8 +378,9 @@
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.basic}
           clickCallback={onClick}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+        ></google-pay-button>
         <google-pay-button
           environment="TEST"
           button-type={buttonType}
@@ -383,8 +390,9 @@
           {existingPaymentMethodRequired}
           paymentRequest={paymentRequests.basic}
           clickCallback={onClickPreventDefault}
-          on:loadpaymentdata={onLoadPaymentData}
-          on:error={onError} />
+          onloadpaymentdata={onLoadPaymentData}
+          onerror={onError}
+        ></google-pay-button>
       </div>
     </div>
   </div>

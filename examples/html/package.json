@@ -10,7 +10,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "serve": "^14.2.6"
+    "serve": "^14.2.8"
   },
   "dependencies": {
     "@google-pay/button-element": "file:../../src/button-element"

@@ -52,5 +52,8 @@
     "karma-jasmine-html-reporter": "^1.7.0",
     "ts-node": "~10.9.2",
     "typescript": "~6.0.3"
+  },
+  "overrides": {
+    "terser": "^5.51.4"
   }
 }

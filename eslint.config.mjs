@@ -1,6 +1,6 @@
 import js from '@eslint/js';
 import ts from 'typescript-eslint';
-import react from 'eslint-plugin-react';
+import eslintReact from '@eslint-react/eslint-plugin';
 import prettier from 'eslint-plugin-prettier/recommended';
 import globals from 'globals';
 
@@ -48,19 +48,11 @@ export default ts.config(
   // 4. Overrides for TS and JSX/TSX React components
   {
     files: ['**/*.ts', '**/*.tsx'],
-    plugins: {
-      react,
-    },
+    extends: [eslintReact.configs['recommended-typescript']],
     rules: {
-      ...react.configs.recommended.rules,
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-explicit-any': 'off',
       '@typescript-eslint/no-non-null-assertion': 'off',
-    },
-    settings: {
-      react: {
-        version: 'detect',
-      },
     },
   },
 

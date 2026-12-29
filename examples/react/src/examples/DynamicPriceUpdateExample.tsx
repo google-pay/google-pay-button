@@ -105,8 +105,9 @@ export default function DynamicPriceUpdateExample(props: any): React.ReactElemen
         }}
         onPaymentDataChanged={paymentData => {
           const shippingOption = shippingOptions.find(o => o.id === paymentData.shippingOptionData?.id);
-          const { displayItems } = paymentRequest.transactionInfo;
-          if (displayItems) {
+          const { transactionInfo } = paymentRequest;
+          const displayItems = transactionInfo?.displayItems;
+          if (transactionInfo && displayItems) {
             const shippingItem = displayItems.find((i: any) => i.label === 'Shipping');
             if (shippingItem && shippingOption) {
               shippingItem.price = shippingOption.price;
@@ -115,7 +116,7 @@ export default function DynamicPriceUpdateExample(props: any): React.ReactElemen
               console.log('display items', displayItems);
               return {
                 newTransactionInfo: {
-                  ...paymentRequest.transactionInfo,
+                  ...transactionInfo,
                   displayItems: displayItems,
                   totalPrice: displayItems.reduce((sum: number, i: any) => sum + parseFloat(i.price), 0).toFixed(2),
                 },

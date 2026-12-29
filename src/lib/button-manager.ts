@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-/* eslint-disable react/no-is-mounted */
-
 import { loadScript } from '../lib/load-script';
 
 declare const global: typeof globalThis;

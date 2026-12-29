@@ -601,8 +601,13 @@ describe('Google Pay client invalidation', () => {
 
     manager.configure(config);
 
+    const { transactionInfo } = config.paymentRequest;
+    if (!transactionInfo) {
+      throw new Error('Expected transactionInfo to be defined');
+    }
+
     config.paymentRequest.transactionInfo = {
-      ...config.paymentRequest.transactionInfo,
+      ...transactionInfo,
       totalPrice: '123',
     };
 

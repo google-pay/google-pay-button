@@ -1,5 +1,5 @@
 /**
- * Copyright 2020 Google LLC
+ * Copyright 2026 Google LLC
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,13 +14,12 @@
  * limitations under the License.
  */
 
-import React from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-it('renders without crashing', () => {
-  const div = document.createElement('div');
-  const root = createRoot(div);
-  root.render(<App />);
-  root.unmount();
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    outDir: 'build',
+  },
 });

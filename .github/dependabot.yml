@@ -20,6 +20,7 @@ updates:
         patterns:
           - 'eslint*'
           - '@eslint/*'
+          - '@eslint-react/*'
       jest:
         patterns:
           - 'jest*'
